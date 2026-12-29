@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boceto de portfolio</title>
+<style>
+@font-face{font-family:Mono;src:url(fonts/mono-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Mono;src:url(fonts/mono-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:48px;--s6:96px;--r:4px;
+--f1:13px;--f2:15px;--f3:20px;--f4:clamp(30px,4.6vw,48px);
+--bg:#0e0821;--surface:#1a1036;--on:#f2eaff;--muted:#a99cc9;--line:#3b2a6b;--primary:#ff3d9a;--second:#2de2e6;--sun:#ffc857;--ok:#2de2e6;--off:#7d719c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--on);font:var(--f2)/1.65 Mono,ui-monospace,monospace}
+a{color:var(--second);text-underline-offset:var(--s1)}
+.wrap{max-width:1040px;margin:auto;padding:0 var(--s4)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);box-shadow:0 0 var(--s3) var(--line);border-bottom:1px solid var(--line);font-size:var(--f1)}
+.bar .wrap{display:flex;gap:var(--s3);justify-content:space-between;flex-wrap:wrap;padding-top:var(--s2);padding-bottom:var(--s2)}
+.bar nav{display:flex;gap:var(--s3);overflow-x:auto;white-space:nowrap;max-width:100%}.bar a{color:var(--muted);text-decoration:none}.bar a:hover{color:var(--primary)}
+header{position:relative}
+.sky{position:relative;height:256px;overflow:hidden;background:linear-gradient(var(--bg),#2a0f4f 70%,#5b1a6b)}
+#dither{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.sun{position:absolute;left:50%;bottom:-96px;translate:-50% 0;width:288px;aspect-ratio:1;border-radius:50%;background:linear-gradient(var(--sun) 15%,var(--primary) 70%);filter:drop-shadow(0 0 var(--s5) #ff3d9a80);
+ mask:linear-gradient(#000 0 0) top/100% 45% no-repeat,repeating-linear-gradient(#000 0 14px,#0000 14px 20px) bottom/100% 55% no-repeat}
+.floor{position:absolute;left:0;right:0;top:256px;height:320px;overflow:hidden;perspective:240px;perspective-origin:50% 0;border-top:2px solid var(--primary);box-shadow:0 0 var(--s4) var(--primary) inset}
+.floor i{position:absolute;left:-100%;right:-100%;bottom:0;height:200%;transform-origin:50% 100%;transform:rotateX(60deg);background:linear-gradient(90deg,#ff3d9a66 2px,#0000 2px) 0 0/64px 64px,linear-gradient(#ff3d9a66 2px,#0000 2px) 0 0/64px 64px;animation:run 3s linear infinite}
+.floor::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--bg),#0e082100 30%,#0e082100 50%,var(--bg))}
+@keyframes run{to{background-position:0 64px,0 64px}}
+header .wrap{position:relative;padding-top:var(--s5);padding-bottom:var(--s5)}
+.title{text-align:center}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3);margin-top:var(--s4)}
+.shots a{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden;text-decoration:none;color:var(--on);font-size:var(--f1)}
+.shots a:hover{border-color:var(--second)}
+.shots img{display:block;width:100%;height:144px;object-fit:cover;object-position:top}
+.shots span{display:block;padding:var(--s1) var(--s2)}
+.shot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r)}
+.cap{position:relative}
+.hot{position:absolute;width:var(--s4);height:var(--s4);min-width:0;min-height:0;padding:0;border-radius:50%;translate:-50% -50%;background:var(--primary);border-color:var(--on);color:var(--bg);font-weight:700}
+.tabs{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.phone{width:min(280px,100%);justify-self:center;border-radius:var(--s4);border:var(--s2) solid var(--line);background:#000;overflow:hidden}
+.phone img{display:block;width:100%;height:auto}
+.phone.fit{aspect-ratio:480/741;display:grid;align-items:center}
+.duo>.stack{align-self:center}
+h1{font-size:var(--f4);line-height:1.2;letter-spacing:-.02em;text-shadow:0 0 var(--s4) #ff3d9a80}
+.cur{display:inline-block;width:.55em;height:1em;background:var(--primary);vertical-align:-.12em;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.cur,.floor i{animation:none}html{scroll-behavior:auto}}
+.muted{color:var(--muted)}.small{font-size:var(--f1)}
+.win{border:1px solid var(--line);box-shadow:0 0 var(--s4) #2de2e61a;border-radius:var(--r);background:var(--surface)}
+.win>.t{display:flex;justify-content:space-between;gap:var(--s2);border-bottom:1px solid var(--line);padding:var(--s1) var(--s3);font-size:var(--f1);color:var(--muted)}
+.win>.b{padding:var(--s3)}
+.term{margin-top:var(--s4)}
+#out{height:200px;font-size:var(--f1);overflow:auto;white-space:pre-wrap}
+.ps{color:var(--second)}
+form{display:flex;gap:var(--s2);border-top:1px solid var(--line);padding-top:var(--s2)}
+input[type=text]{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--on);font:inherit;caret-color:var(--primary)}
+form:focus-within{border-color:var(--primary)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
+button{font:inherit;font-size:var(--f1);background:none;color:var(--on);border:1px solid var(--line);border-radius:var(--r);padding:var(--s1) var(--s2);cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--primary);color:var(--primary)}
+button[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:var(--bg)}
+section{display:grid;grid-template-columns:240px minmax(0,1fr);gap:var(--s5);padding:var(--s5) 0;border-top:1px solid var(--line);scroll-margin-top:var(--s5)}
+h2{font-size:var(--f3);margin-bottom:var(--s2)}
+aside .chips{margin-top:var(--s2)}
+.stack{display:grid;gap:var(--s3);align-content:start}
+.net{display:grid;gap:var(--s2)}
+.row{display:flex;gap:var(--s2);flex-wrap:wrap;align-items:stretch}
+.node{flex:1;min-width:128px;text-align:left;padding:var(--s2) var(--s3);background:var(--bg)}
+.node small{display:block;color:var(--muted)}
+.node[aria-pressed=true] small{color:var(--bg)}
+.zone{border:1px dashed var(--line);border-radius:var(--r);padding:var(--s3);display:grid;gap:var(--s2)}
+.down{opacity:.35;border-style:dashed}
+.pipe{color:var(--primary);text-align:center;letter-spacing:.4em;font-size:var(--f1)}
+#say{border-left:2px solid var(--primary);padding-left:var(--s3);min-height:5em}
+table{width:100%;border-collapse:collapse;font-size:var(--f1)}
+td{padding:var(--s1) var(--s2) var(--s1) 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;padding-right:0}
+.on{color:var(--ok)}.no{color:var(--off)}
+pre{font:inherit;font-size:var(--f1);white-space:pre-wrap;color:var(--muted);margin-top:var(--s3);min-height:5em}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(256px,1fr));gap:var(--s3);align-items:start}
+input[type=range]{width:100%;accent-color:var(--primary)}
+.big{font-size:var(--f4);line-height:1.2;color:var(--sun)}
+footer{border-top:1px solid var(--line);padding:var(--s5) 0;color:var(--muted);font-size:var(--f1)}
+@media(max-width:720px){.wrap .hot{width:44px;height:44px;border:10px solid transparent;background-clip:padding-box;font-size:var(--f1);line-height:1}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}button{min-height:44px;min-width:44px}.bar nav a{display:inline-flex;align-items:center;min-height:44px}section{grid-template-columns:minmax(0,1fr);gap:var(--s3)}}
+</style></head><body>
+<div class="bar"><div class="wrap"><span><span class="ps">roberto@homelab</span>:~$</span>
+<nav><a href="#homelab">./homelab</a><a href="#maestro">./maestro</a><a href="#morgan">./morgan</a><a href="#todo">./todo-launcher</a><a href="#entreno">./entreno</a><a href="#notas">./notas</a></nav></div></div>
+
+<header><div class="sky" aria-hidden="true"><canvas id="dither"></canvas><div class="sun"></div></div><div class="floor" aria-hidden="true"><i></i></div>
+<div class="wrap"><div class="title"><h1>Infraestructura Linux y herramientas propias</h1>
+<p class="muted">Roberto · Argentina</p></div>
+<div class="shots"><a href="#maestro"><img src="img/maestro-escritorio.webp" alt="Panel de maestro"><span>maestro</span></a><a href="#morgan"><img src="img/morgan-centro.webp" alt="Escritorio con morgan"><span>morgan</span></a><a href="#todo"><img src="img/todo-inicio.webp" alt="Pantalla de todo-launcher"><span>todo-launcher</span></a><a href="#entreno"><img src="img/entreno-hoy.webp" alt="Pantalla de entreno"><span>entreno</span></a></div>
+<div class="win term"><div class="t"><span>tty1</span><span>«help» lista los comandos</span></div><div class="b">
+<div id="out" aria-live="polite"></div>
+<form id="cmd"><label class="ps" for="in">$</label><input type="text" id="in" autocomplete="off" spellcheck="false"></form>
+<div class="chips" id="chips"></div></div></div></div></header>
+
+<main class="wrap">
+<section id="homelab"><aside><h2>homelab</h2><p class="muted small">Servidor doméstico sobre hardware reutilizado: virtualización, servicios en contenedores y copias de seguridad.</p>
+<div class="chips"><button id="reboot" aria-pressed="false">reiniciar la VM</button></div><p class="small"><a href="https://github.com/ImJustDoingMyPart/homelab">ver repo ↗</a></p></aside>
+<div class="stack"><p class="small muted">▸ Cada componente muestra su función. «Reiniciar la VM» indica qué permanece disponible.</p>
+<div class="net">
+<div class="row"><button class="node" data-n="casa">red local<small>celulares, PC</small></button><button class="node" data-n="fuera">acceso remoto<small>por NetBird</small></button></div>
+<div class="pipe" aria-hidden="true">▼ ▼ ▼</div>
+<div class="zone"><span class="small muted">Proxmox VE · i5-10400F · 16 GB</span>
+<div class="row"><button class="node" data-n="dns">LXC dns<small>AdGuard Home</small></button><button class="node" data-n="vpn">LXC vpn<small>NetBird</small></button></div>
+<div class="zone" id="vm"><span class="small muted">VM Debian + Docker · <b id="vmst" class="on">en línea</b></span>
+<div class="row"><button class="node" data-n="caddy">Caddy<small>HTTPS</small></button><button class="node" data-n="svc">servicios<small>Immich, Jellyfin…</small></button><button class="node" data-n="maestro">maestro<small>mi panel</small></button><button class="node" data-n="restic">Restic<small>backups</small></button></div></div></div>
+<div class="pipe" aria-hidden="true">▼</div>
+<div class="row"><button class="node" data-n="pc">mi PC<small>copia local</small></button><button class="node" data-n="b2">Backblaze B2<small>copia cifrada</small></button></div>
+</div>
+<p id="say" class="small" aria-live="polite">Ningún dato importante existe en un solo lugar.</p>
+<p class="muted">Texto en preparación.</p></div></section>
+
+<section id="maestro"><aside><h2>maestro</h2><p class="muted small">Panel de administración en Go. Reemplaza cuatro herramientas y permite editar compose desde el navegador.</p><p class="small"><a href="https://github.com/ImJustDoingMyPart/maestro">ver repo ↗</a></p></aside>
+<div class="stack"><p class="small muted">▸ Los puntos numerados explican el panel.</p>
+<div class="cap"><img class="shot" src="img/maestro-escritorio.webp" alt="Lista de servicios de maestro"><button class="hot" data-h="0" style="left:8%;top:12%">1</button><button class="hot" data-h="1" style="left:49%;top:22%">2</button><button class="hot" data-h="2" style="left:87%;top:30%">3</button></div>
+<p id="hsay" class="small" aria-live="polite">Seleccionar un punto.</p>
+<p class="small muted">▸ Simulación del control de servicios, con datos de ejemplo.</p>
+<div class="win"><div class="t"><span>servicios</span><span id="count"></span></div><div class="b"><table id="svc"></table><pre id="log">$ esperando…</pre></div></div>
+<p class="muted">Texto en preparación.</p></div></section>
+
+<section id="morgan"><aside><h2>morgan</h2><p class="muted small">Entorno de escritorio para Umbriel y Hyprland, escrito en Rust y dibujado con motor propio: barra, dock, centro de control, buscador, notificaciones y bloqueo de pantalla.</p><p class="small"><a href="https://github.com/ImJustDoingMyPart/morgan">ver repo ↗</a></p></aside>
+<div class="stack"><div class="tabs" data-for="mg"><button data-src="img/morgan-escritorio.webp" data-say="Barra superior, dock y una ventana sobre el fondo de pantalla." aria-pressed="true">escritorio</button><button data-src="img/morgan-centro.webp" data-say="Red, Bluetooth, energía, sesión, volumen y notificaciones en un panel." aria-pressed="false">centro de control</button><button data-src="img/morgan-fondos.webp" data-say="Selector de fondos de pantalla con miniaturas y búsqueda." aria-pressed="false">fondos</button><button data-src="img/morgan-launcher.webp" data-say="Aplicaciones, símbolos, portapapeles y atajos desde un mismo campo." aria-pressed="false">buscador</button><button data-src="img/morgan-calendario.webp" data-say="Se abre desde el reloj, con el pronóstico de cada día." aria-pressed="false">calendario</button><button data-src="img/morgan-avisos.webp" data-say="Servidor de notificaciones propio, con modo «No molestar»." aria-pressed="false">notificaciones</button><button data-src="img/morgan-menu.webp" data-say="Menú de sistema: apariencia, temas, atajos y pantalla." aria-pressed="false">ajustes</button><button data-src="img/morgan-calculadora.webp" data-say="Calculadora integrada, con resultado mientras se escribe." aria-pressed="false">calculadora</button><button data-src="img/morgan-osd.webp" data-say="Indicador en pantalla de volumen y brillo." aria-pressed="false">OSD</button></div><a id="mg-full" href="img/morgan-escritorio.webp" target="_blank" title="Ver en tamaño completo"><img class="shot" id="mg" src="img/morgan-escritorio.webp" width="1600" height="900" alt="Escritorio con morgan"></a><p class="small" id="mg-say">Barra superior, dock y una ventana sobre el fondo de pantalla.</p><p class="muted">Texto en preparación.</p></div></section>
+
+<section id="todo"><aside><h2>todo-launcher</h2><p class="muted small">Pantalla de inicio para Android que pone la agenda y las tareas en primer plano.</p><p class="small muted">repositorio privado</p></aside>
+<div class="stack"><div class="duo"><div class="phone"><img id="td" src="img/todo-inicio.webp" width="480" height="1077" alt="Capturas de todo-launcher"></div><div class="stack"><div class="tabs" data-for="td"><button data-src="img/todo-inicio.webp" data-say="La pantalla principal: fecha, clima, tareas de hoy y los eventos que siguen." aria-pressed="true">inicio</button><button data-src="img/todo-apps.webp" data-say="Lista alfabética, con índice lateral." aria-pressed="false">aplicaciones</button><button data-src="img/todo-tips.webp" data-say="El campo de búsqueda admite cuentas, eventos, números y sitios." aria-pressed="false">buscar</button><button data-src="img/todo-evento.webp" data-say="Una frase escrita se interpreta como evento." aria-pressed="false">crear evento</button></div><p class="small" id="td-say">La pantalla principal: fecha, clima, tareas de hoy y los eventos que siguen.</p><p class="muted">Texto en preparación.</p></div></div></div></section>
+
+<section id="entreno"><aside><h2>entreno</h2><p class="muted small">Registro de entrenamiento de fuerza que sugiere la carga según el esfuerzo percibido (RPE). Funciona sin conexión.</p><p class="small"><a href="https://github.com/ImJustDoingMyPart/entreno">ver repo ↗</a></p></aside>
+<div class="stack"><div class="duo"><div class="phone fit"><img id="en" src="img/entreno-hoy.webp" alt="Capturas de entreno"></div><div class="stack"><div class="tabs" data-for="en"><button data-src="img/entreno-hoy.webp" data-say="La sesión que corresponde según la rotación." aria-pressed="true">hoy</button><button data-src="img/entreno-sesion.webp" data-say="Series realizadas, pendientes y descanso." aria-pressed="false">sesión</button><button data-src="img/entreno-registrar.webp" data-say="Carga, repeticiones y RPE." aria-pressed="false">registrar</button><button data-src="img/entreno-progreso.webp" data-say="Máximo estimado a lo largo de las semanas." aria-pressed="false">progreso</button></div><p class="small" id="en-say">La sesión que corresponde según la rotación.</p></div></div><div class="win"><div class="t"><span>simulación · última serie 100 kg × 5</span></div><div class="b"><label for="rpe">RPE <b id="rv">8</b></label><input type="range" id="rpe" min="6" max="10" step=".5" value="8"><p class="muted small">carga sugerida (cálculo ilustrativo)</p><p class="big" id="kg" aria-live="polite">100 kg</p></div></div></div></section>
+
+<section id="notas"><aside><h2>notas</h2><p class="muted small">Criterios de trabajo.</p></aside>
+<div class="stack"><h2>Coherencia visual en interfaces desarrolladas con IA</h2><p class="muted">Texto en preparación.</p></div></section>
+</main>
+<footer><div class="wrap">$ contacto → <a href="mailto:rrf.data@proton.me">rrf.data@proton.me</a> · <a href="https://github.com/ImJustDoingMyPart">GitHub</a> · ES / EN</div></footer>
+<script>
+const $=s=>document.querySelector(s), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const root=document.documentElement;
+// estrellas tramadas
+const cv=$('#dither'), bayer=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+function draw(){const w=cv.width=Math.ceil(cv.clientWidth/8),h=cv.height=Math.ceil(cv.clientHeight/8),c=cv.getContext('2d');
+  c.fillStyle='#f2eaff';
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const v=(1-y/h)*.16+Math.sin(x*12.9898+y*78.233)*43758.5453%1*.04;
+    if(v>(bayer[(y&3)*4+(x&3)]+1)/17&&(x*7+y*13)%11===0){c.globalAlpha=.5;c.fillRect(x,y,.3,.3)}}}
+addEventListener('resize',draw);draw();
+// terminal
+const go=id=>{$('#'+id).scrollIntoView();return 'abriendo '+id+'…'};
+const cmds={
+ help:()=>'whoami  ls  homelab  maestro  morgan  todo  entreno  notas  contacto  clear',
+ whoami:()=>'Roberto. Administración de sistemas Linux y desarrollo de herramientas.',
+ ls:()=>'homelab/        servidor doméstico\nmaestro/        panel propio\nmorgan/         escritorio\ntodo-launcher/  Android\nentreno/        app de fuerza\nnotas/          ideas',
+ homelab:()=>go('homelab'),maestro:()=>go('maestro'),morgan:()=>go('morgan'),todo:()=>go('todo'),entreno:()=>go('entreno'),notas:()=>go('notas'),
+ contacto:()=>'rrf.data@proton.me', clear:()=>null};
+function run(s){s=s.trim().toLowerCase().replace(/\/$/,'').replace(/^cat |^cd |^\.\//,'');if(!s)return;const o=$('#out');
+  const r=Object.hasOwn(cmds,s)?cmds[s]():'comando no reconocido. «help» lista los disponibles.';
+  if(r===null){o.textContent='';return}
+  const p=document.createElement('span');p.className='ps';p.textContent='$ '+s+'\n';o.append(p,r+'\n');o.scrollTop=o.scrollHeight}
+$('#cmd').onsubmit=e=>{e.preventDefault();run($('#in').value);$('#in').value=''};
+['whoami','ls','homelab','contacto','help'].forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>run(c);$('#chips').append(b)});
+run('whoami');run('ls');
+// homelab
+const say={casa:'Los equipos locales usan el DNS propio y acceden por HTTPS.',fuera:'Acceso externo por NetBird, sin exponer los servicios a internet.',
+ dns:'El DNS corre aparte de Docker: reiniciar los servicios no deja la casa sin internet.',vpn:'La VPN también va aparte, para conservar el acceso remoto ante una falla.',
+ caddy:'Un nombre con HTTPS para cada servicio.',svc:'Fotos, archivos, películas y la cámara. Lo que no se usa a diario queda apagado.',
+ maestro:'Estado, logs, métricas, compose y alertas en un solo lugar.',restic:'Copia local en la PC y copia cifrada externa.',pc:'Destino de la copia local.',b2:'Copia fuera del domicilio, ante un siniestro.'};
+document.querySelectorAll('.node').forEach(b=>{b.setAttribute('aria-pressed','false');b.onclick=()=>{
+  document.querySelectorAll('.node').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#say').textContent=say[b.dataset.n]}});
+$('#reboot').onclick=()=>{const b=$('#reboot');if(b.disabled)return;b.disabled=true;$('#vm').classList.add('down');$('#vmst').textContent='reiniciando';$('#vmst').className='no';
+  $('#say').textContent='La VM se reinicia. DNS y VPN permanecen activos: la red local conserva internet y el acceso remoto sigue disponible.';
+  setTimeout(()=>{b.disabled=false;$('#vm').classList.remove('down');$('#vmst').textContent='en línea';$('#vmst').className='on'},3500)};
+// maestro
+const S={immich:1,jellyfin:1,samba:1,frigate:0};
+function svc(){$('#svc').replaceChildren(...Object.entries(S).map(([k,v])=>{const tr=document.createElement('tr');
+  tr.innerHTML=`<td>${k}</td><td class="${v?'on':'no'}">${v?'● activo':'○ apagado'}</td><td><button data-k="${k}">${v?'apagar':'prender'}</button></td>`;
+  tr.querySelector('button').onclick=()=>{S[k]=v?0:1;$('#log').textContent=`$ docker compose ${v?'stop':'up -d'} ${k}\n ✔ Container ${k}  ${v?'Stopped':'Started'}`;svc();$(`[data-k="${k}"]`).focus()};return tr}));
+  $('#count').textContent=Object.values(S).filter(Boolean).length+'/4 activos'}
+svc();
+// capturas: puntos de maestro y pestañas
+const hs=['Navegación y equipos vigilados: Proxmox, la VM y el LXC de DNS.','Estado de cada servicio y host donde corre.','Disponibilidad de las últimas 24 horas y consumo de recursos.'];
+document.querySelectorAll('.hot').forEach(b=>{b.setAttribute('aria-label','punto '+b.textContent);b.onclick=()=>{$('#hsay').textContent=hs[b.dataset.h];document.querySelectorAll('.hot').forEach(x=>x.setAttribute('aria-pressed',x===b))}});
+document.querySelectorAll('.tabs').forEach(g=>[...g.children].forEach(b=>b.onclick=()=>{[...g.children].forEach(x=>x.setAttribute('aria-pressed',x===b));$('#'+g.dataset.for).src=b.dataset.src;const f=$('#'+g.dataset.for+'-full');if(f)f.href=b.dataset.src;$('#'+g.dataset.for+'-say').textContent=b.dataset.say}));
+// entreno
+$('#rpe').oninput=e=>{const v=+e.target.value;$('#rv').textContent=v;$('#kg').textContent=Math.round(100*(1+(8-v)*.04)/2.5)*2.5+' kg'};
+</script></body></html>
