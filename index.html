@@ -6,7 +6,7 @@
 @font-face{font-family:Mono;src:url(fonts/mono-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{--s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:48px;--s6:96px;--r:4px;
 --f1:13px;--f2:15px;--f3:20px;--f4:clamp(30px,4.6vw,48px);
---bg:#0e0821;--surface:#1a1036;--on:#f2eaff;--muted:#a99cc9;--line:#3b2a6b;--primary:#ff3d9a;--second:#2de2e6;--sun:#ffc857;--ok:#2de2e6;--off:#7d719c}
+--bg:#0e0821;--surface:#1a1036;--on:#f2eaff;--muted:#a99cc9;--line:#3b2a6b;--primary:#ff3d9a;--second:#2de2e6;--sun:#ffc857;--ok:#2de2e6;--off:#8a7ea9}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--on);font:var(--f2)/1.65 Mono,ui-monospace,monospace}
@@ -57,6 +57,7 @@ form:focus-within{border-color:var(--primary)}
 .chips{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3)}
 button{font:inherit;font-size:var(--f1);background:none;color:var(--on);border:1px solid var(--line);border-radius:var(--r);padding:var(--s1) var(--s2);cursor:pointer}
 button:hover,button:focus-visible{border-color:var(--primary);color:var(--primary)}
+.hot:hover,.hot:focus-visible{background:var(--on);color:var(--bg)}
 button[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:var(--bg)}
 section{display:grid;grid-template-columns:240px minmax(0,1fr);gap:var(--s5);padding:var(--s5) 0;border-top:1px solid var(--line);scroll-margin-top:var(--s5)}
 h2{font-size:var(--f3);margin-bottom:var(--s2)}
@@ -65,7 +66,7 @@ aside .chips{margin-top:var(--s2)}
 .net{display:grid;gap:var(--s2)}
 .row{display:flex;gap:var(--s2);flex-wrap:wrap;align-items:stretch}
 .node{flex:1;min-width:128px;text-align:left;padding:var(--s2) var(--s3);background:var(--bg)}
-.node small{display:block;color:var(--muted)}
+.node small{display:block;font-size:var(--f1);color:var(--muted)}
 .node[aria-pressed=true] small{color:var(--bg)}
 .zone{border:1px dashed var(--line);border-radius:var(--r);padding:var(--s3);display:grid;gap:var(--s2)}
 .down{opacity:.35;border-style:dashed}
